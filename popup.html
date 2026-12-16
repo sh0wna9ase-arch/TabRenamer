@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { width: 340px; padding: 14px; }
+    .current { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; word-break: break-all; }
+    .actions { margin-top: 12px; justify-content: space-between; }
+    #status { min-height: 18px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Tab Renamer</h1>
+
+  <div class="current">
+    <div id="curTitle"></div>
+    <div id="curUrl" class="muted"></div>
+  </div>
+
+  <label for="title">新しいタブ名</label>
+  <input type="text" id="title" placeholder="例: 業務チャット / {title} も使用可">
+
+  <label for="scope">適用範囲</label>
+  <select id="scope">
+    <option value="exact">このページ（URL 完全一致）</option>
+    <option value="prefix">このパス以下（前方一致）</option>
+    <option value="host">このサイト全体（ドメイン）</option>
+  </select>
+
+  <label for="pattern">パターン</label>
+  <input type="text" id="pattern">
+
+  <div id="status" class="muted"></div>
+
+  <div class="row actions">
+    <button id="openOptions">ルール一覧…</button>
+    <div class="row">
+      <button id="remove" class="danger" hidden>このルールを削除</button>
+      <button id="save" class="primary">保存</button>
+    </div>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
