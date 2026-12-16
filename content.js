@@ -15,7 +15,7 @@
     if (rule) {
       // ページ側がタイトルを変えた場合は、それを「元タイトル」として記録し直す
       if (document.title !== appliedTitle) originalTitle = document.title;
-      const next = TabRenamerRules.render(rule.title, originalTitle, location.href);
+      const next = TabRenamerRules.render(rule, originalTitle, location.href);
       appliedTitle = next;
       if (document.title !== next) document.title = next;
     } else if (appliedTitle !== null) {
@@ -46,6 +46,14 @@
       apply();
     }
   }, 1000);
+
+  // ポップアップから置換前のタイトルを問い合わせる
+  chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg && msg.type === "getOriginalTitle") {
+      const renamed = appliedTitle !== null && document.title === appliedTitle;
+      sendResponse({ originalTitle: renamed ? originalTitle : document.title });
+    }
+  });
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "sync" && changes[TabRenamerRules.STORAGE_KEY]) {

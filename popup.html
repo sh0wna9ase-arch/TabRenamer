@@ -8,6 +8,10 @@
     .current { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 8px; word-break: break-all; }
     .actions { margin-top: 12px; justify-content: space-between; }
     #status { min-height: 18px; margin-top: 6px; }
+    #preview { min-height: 18px; margin-top: 4px; word-break: break-all; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+    details .muted { margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -18,8 +22,16 @@
     <div id="curUrl" class="muted"></div>
   </div>
 
+  <details id="advanced">
+    <summary data-i18n="popupFindToggle"></summary>
+    <label for="find" data-i18n="colFind"></label>
+    <input type="text" id="find" data-i18n-placeholder="findPlaceholder">
+    <div class="muted" data-i18n-html="popupFindHelp"></div>
+  </details>
+
   <label for="title" data-i18n="popupNewTitle"></label>
   <input type="text" id="title" data-i18n-placeholder="popupTitlePlaceholder">
+  <div id="preview" class="muted"></div>
 
   <label for="scope" data-i18n="popupScope"></label>
   <select id="scope">

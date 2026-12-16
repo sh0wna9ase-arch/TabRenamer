@@ -2,10 +2,6 @@ const $ = (id) => document.getElementById(id);
 let rules = [];
 let saveTimer = null;
 
-function isValidRegex(p) {
-  try { new RegExp(p); return true; } catch (e) { return false; }
-}
-
 function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
@@ -23,7 +19,7 @@ function render() {
   if (rules.length === 0) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 7;
+    td.colSpan = 8;
     td.className = "empty muted";
     td.textContent = t("emptyRules");
     tr.appendChild(td);
@@ -41,15 +37,20 @@ function render() {
     q(".enabled").checked = rule.enabled;
     q(".matchType").value = rule.matchType || "wildcard";
     q("input.pattern").value = rule.pattern;
+    q("input.find").value = rule.find || "";
     q("input.title").value = rule.title;
     q(".up").disabled = i === 0;
     q(".down").disabled = i === rules.length - 1;
     tr.classList.toggle("disabled", !rule.enabled);
 
     const validate = () => {
-      const bad = rule.matchType === "regex" && !isValidRegex(rule.pattern);
+      const bad = rule.matchType === "regex" && !TabRenamerRules.isValidRegex(rule.pattern);
       q("input.pattern").classList.toggle("invalid", bad);
       q("input.pattern").title = bad ? t("invalidRegex") : "";
+      const badFind = !!rule.find && !TabRenamerRules.isValidRegex(rule.find);
+      q("input.find").classList.toggle("invalid", badFind);
+      q("input.find").title = badFind ? t("invalidRegex") : t("findHint");
+      q("input.title").placeholder = t(rule.find ? "replacementPlaceholder" : "titlePlaceholder");
     };
     validate();
 
@@ -64,6 +65,10 @@ function render() {
     });
     q("input.pattern").addEventListener("input", (e) => {
       rule.pattern = e.target.value;
+      validate(); scheduleSave(); runTest();
+    });
+    q("input.find").addEventListener("input", (e) => {
+      rule.find = e.target.value;
       validate(); scheduleSave(); runTest();
     });
     q("input.title").addEventListener("input", (e) => {
@@ -101,18 +106,19 @@ function runTest() {
   }
   const idx = rules.indexOf(rule) + 1;
   $("testResult").textContent =
-    t("testMatch", [String(idx), TabRenamerRules.render(rule.title, t("testOriginalTitle"), url)]);
+    t("testMatch", [String(idx), TabRenamerRules.render(rule, $("testTitle").value || t("testOriginalTitle"), url)]);
   document.querySelector(`#rules tr[data-id="${CSS.escape(rule.id)}"]`)?.classList.add("hit");
 }
 
 $("add").addEventListener("click", () => {
-  rules.push({ id: TabRenamerRules.newId(), enabled: true, matchType: "wildcard", pattern: "", title: "" });
+  rules.push({ id: TabRenamerRules.newId(), enabled: true, matchType: "wildcard", pattern: "", find: "", title: "" });
   render();
   const rows = $("rules").querySelectorAll("input.pattern");
   rows[rows.length - 1]?.focus();
 });
 
 $("testUrl").addEventListener("input", runTest);
+$("testTitle").addEventListener("input", runTest);
 
 $("export").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(rules, null, 2)], { type: "application/json" });
@@ -138,6 +144,7 @@ $("importFile").addEventListener("change", async (e) => {
         enabled: r.enabled !== false,
         matchType: ["wildcard", "exact", "prefix", "contains", "regex"].includes(r.matchType) ? r.matchType : "wildcard",
         pattern: r.pattern,
+        find: typeof r.find === "string" ? r.find : "",
         title: r.title,
       }));
     const replace = confirm(t("importConfirm", [String(imported.length)]));

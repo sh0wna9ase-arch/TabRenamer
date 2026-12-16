@@ -12,7 +12,9 @@
     td { padding: 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     td.c { text-align: center; width: 1%; white-space: nowrap; }
     td.type { width: 140px; }
-    td.title { width: 28%; }
+    td.find { width: 20%; }
+    td.title { width: 24%; }
+    .test input + input { margin-top: 6px; }
     tr.disabled input[type="text"], tr.disabled select { opacity: .5; }
     tr.hit td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
     .empty { padding: 24px; text-align: center; }
@@ -34,6 +36,7 @@
           <th data-i18n="colEnabled"></th>
           <th data-i18n="colMatchType"></th>
           <th data-i18n="colPattern"></th>
+          <th data-i18n="colFind"></th>
           <th data-i18n="colTitle"></th>
           <th colspan="3"></th>
         </tr>
@@ -51,11 +54,10 @@
     </div>
   </section>
 
-  <section>
+  <section class="test">
     <h2 data-i18n="testHeading"></h2>
-    <div class="row">
-      <input type="text" id="testUrl" data-i18n-placeholder="testPlaceholder">
-    </div>
+    <input type="text" id="testUrl" data-i18n-placeholder="testPlaceholder">
+    <input type="text" id="testTitle" data-i18n-placeholder="testTitlePlaceholder">
     <p id="testResult" class="muted"></p>
   </section>
 
@@ -68,6 +70,9 @@
       <li data-i18n-html="helpContains"></li>
       <li data-i18n-html="helpRegex"></li>
       <li data-i18n-html="helpTemplate"></li>
+      <li data-i18n-html="helpFind"></li>
+      <li data-i18n-html="helpUrlCapture"></li>
+      <li data-i18n-html="helpDollar"></li>
     </ul>
   </section>
 
@@ -84,6 +89,7 @@
         </select>
       </td>
       <td><input type="text" class="pattern" placeholder="https://example.com/*"></td>
+      <td class="find"><input type="text" class="find" data-i18n-placeholder="findPlaceholder"></td>
       <td class="title"><input type="text" class="title" data-i18n-placeholder="titlePlaceholder"></td>
       <td class="c"><button class="icon up" data-i18n-title="moveUp">↑</button></td>
       <td class="c"><button class="icon down" data-i18n-title="moveDown">↓</button></td>

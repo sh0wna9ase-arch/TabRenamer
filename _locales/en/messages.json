@@ -66,5 +66,20 @@
     "message": "Import failed: $ERROR$",
     "placeholders": { "error": { "content": "$1" } }
   },
-  "importNotArray": { "message": "The file does not contain a list of rules." }
+  "importNotArray": { "message": "The file does not contain a list of rules." },
+
+  "colFind": { "message": "Find in title (regex)" },
+  "findPlaceholder": { "message": "Optional, e.g. \\s*-\\s*Gmail$$" },
+  "findHint": { "message": "Leave empty to use the tab name as-is. If set, matches in the original title are replaced." },
+  "replacementPlaceholder": { "message": "Replacement ($$1 etc., empty = delete)" },
+  "testTitlePlaceholder": { "message": "Original title for testing (optional)" },
+  "helpFind": { "message": "<b>Find in title (regex)</b>: if set, every match in the original title is replaced with the tab name (used as the replacement). <code>$$1</code>, <code>$$&lt;name&gt;</code> and <code>$$&amp;</code> refer to the match. Use <code>/pattern/flags</code> to set flags (default <code>g</code>). e.g. find <code>\\s*-\\s*Gmail$$</code>, replacement empty → removes \" - Gmail\"; find <code>^\\((\\d+)\\)\\s*(.*)$$</code>, replacement <code>$$2 [$$1]</code>" },
+  "helpUrlCapture": { "message": "<b>URL captures</b>: for <b>Regex</b> rules without a title find, <code>$$1</code>, <code>$$&lt;name&gt;</code> and <code>$$&amp;</code> in the tab name refer to the URL match. e.g. pattern <code>^https://github\\.com/([^/]+)/([^/]+)</code>, tab name <code>$$2 (@$$1)</code>" },
+  "helpDollar": { "message": "Write <code>$$$$</code> for a literal <code>$$</code>." },
+  "popupFindToggle": { "message": "Regex replace in title" },
+  "popupFindHelp": { "message": "Matches in the original title are replaced with the text below. <code>$$1</code> refers to a capture group." },
+  "preview": {
+    "message": "Preview: $RESULT$",
+    "placeholders": { "result": { "content": "$1" } }
+  }
 }

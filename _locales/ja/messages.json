@@ -66,5 +66,20 @@
     "message": "インポートに失敗しました: $ERROR$",
     "placeholders": { "error": { "content": "$1" } }
   },
-  "importNotArray": { "message": "ファイルにルールの一覧が含まれていません。" }
+  "importNotArray": { "message": "ファイルにルールの一覧が含まれていません。" },
+
+  "colFind": { "message": "タイトル検索（正規表現）" },
+  "findPlaceholder": { "message": "任意 例: \\s*-\\s*Gmail$$" },
+  "findHint": { "message": "空欄ならタブ名をそのまま使います。指定すると、元のタイトルの一致部分を置換します。" },
+  "replacementPlaceholder": { "message": "置換後（$$1 など可・空欄で削除）" },
+  "testTitlePlaceholder": { "message": "テスト用の元のタイトル（任意）" },
+  "helpFind": { "message": "<b>タイトル検索（正規表現）</b>: 指定すると、元のタイトルの一致部分をすべてタブ名（置換後の文字列）で置き換えます。<code>$$1</code>、<code>$$&lt;name&gt;</code>、<code>$$&amp;</code> で一致した部分を参照できます。フラグは <code>/パターン/フラグ</code> の形で指定できます（既定は <code>g</code>）。例: 検索 <code>\\s*-\\s*Gmail$$</code>・置換後を空欄 → 末尾の「 - Gmail」を削除、検索 <code>^\\((\\d+)\\)\\s*(.*)$$</code>・置換後 <code>$$2 [$$1]</code>" },
+  "helpUrlCapture": { "message": "<b>URL のキャプチャ</b>: 照合方法が<b>正規表現</b>で、タイトル検索が空欄のルールでは、タブ名の <code>$$1</code>、<code>$$&lt;name&gt;</code>、<code>$$&amp;</code> が URL の一致部分を指します。例: パターン <code>^https://github\\.com/([^/]+)/([^/]+)</code>、タブ名 <code>$$2 (@$$1)</code>" },
+  "helpDollar": { "message": "<code>$$</code> そのものを表示するには <code>$$$$</code> と書きます。" },
+  "popupFindToggle": { "message": "正規表現でタイトルを置換" },
+  "popupFindHelp": { "message": "元のタイトルの一致部分を、下の文字列で置き換えます。<code>$$1</code> でキャプチャを参照できます。" },
+  "preview": {
+    "message": "プレビュー: $RESULT$",
+    "placeholders": { "result": { "content": "$1" } }
+  }
 }

@@ -12,6 +12,8 @@ A Chrome extension (Manifest V3) that renames tabs to predefined names based on 
 - Match types: wildcard (`*`) / exact / prefix / contains / regex
 - Placeholders in tab names: `{title}` (original title), `{host}`, `{path}`
   - e.g. `[PROD] {title}`
+- **Regex replace in the title**: replace matches in the original title (e.g. strip " - Gmail"), with `$1` / `$<name>` back-references
+- **URL capture groups**: in regex rules, use `$1` / `$<name>` in the tab name to pull parts of the URL
 - Name the current tab on the spot from the popup
 - Options page: add, edit, reorder, and enable/disable rules, test URLs, and import/export rules as JSON
 - Keeps the name even when the page changes its own title, and follows URL changes without a reload (SPAs)
@@ -38,6 +40,17 @@ A Chrome extension (Manifest V3) that renames tabs to predefined names based on 
 | Wildcard | `*://*.example.com/*` | All subdomains of example.com |
 | Prefix | `https://github.com/owner/repo` | Pages under that repository |
 | Regex | `^https://github\.com/[^/]+/repo` | Any owner's repository named `repo` |
+
+### Regex replace examples
+
+| URL pattern | Find in title (regex) | Tab name / replacement | Result |
+|---|---|---|---|
+| `https://mail.google.com/*` | `\s*-\s*Gmail$` | *(empty)* | `Inbox (3) - me@example.com - Gmail` → `Inbox (3) - me@example.com` |
+| `https://app.slack.com/*` | `^\((\d+)\)\s*(.*)$` | `$2 [$1]` | `(5) Slack` → `Slack [5]` |
+| `^https://github\.com/([^/]+)/([^/]+)` *(Regex)* | *(empty)* | `$2 (@$1)` | `github.com/me/proj/...` → `proj (@me)` |
+
+- Find patterns replace every match by default (`g`). Use `/pattern/flags` to choose flags, e.g. `/gmail/gi`.
+- `$1`, `$<name>`, `$&` refer to the title match when a find pattern is set, otherwise to the URL match of a Regex rule. Write `$$` for a literal `$`.
 
 ## Notes
 
