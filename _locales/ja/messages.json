@@ -1,0 +1,70 @@
+{
+  "extName": { "message": "Tab Renamer" },
+  "extDescription": { "message": "事前に定義したルールに従って、タブの名前を任意の名称に置き換えます。" },
+
+  "popupNewTitle": { "message": "新しいタブ名" },
+  "popupTitlePlaceholder": { "message": "例: 業務チャット / {title} も使用可" },
+  "popupScope": { "message": "適用範囲" },
+  "scopeExact": { "message": "このページ（URL 完全一致）" },
+  "scopePrefix": { "message": "このパス以下（前方一致）" },
+  "scopeHost": { "message": "このサイト全体（ドメイン）" },
+  "popupPattern": { "message": "パターン" },
+  "openOptions": { "message": "ルール一覧…" },
+  "removeRule": { "message": "このルールを削除" },
+  "save": { "message": "保存" },
+  "noTitle": { "message": "(タイトルなし)" },
+  "unsupportedPage": { "message": "このページでは使用できません。" },
+  "existingRule": { "message": "既存のルールに一致しています（編集できます）。" },
+  "saved": { "message": "保存しました。" },
+  "deleted": { "message": "削除しました。" },
+
+  "optionsTitle": { "message": "Tab Renamer — ルール設定" },
+  "optionsIntro": { "message": "上から順に照合し、最初に一致したルールのタブ名を使います。変更は自動で保存され、開いているタブにもすぐ反映されます。" },
+  "colEnabled": { "message": "有効" },
+  "colMatchType": { "message": "照合方法" },
+  "colPattern": { "message": "URL パターン" },
+  "colTitle": { "message": "タブ名" },
+  "addRule": { "message": "＋ ルールを追加" },
+  "savedShort": { "message": "保存しました" },
+  "exportRules": { "message": "エクスポート" },
+  "importRules": { "message": "インポート" },
+  "testHeading": { "message": "テスト" },
+  "testPlaceholder": { "message": "https://example.com/page を入力すると、一致するルールを表示します" },
+  "helpHeading": { "message": "書き方" },
+  "helpWildcard": { "message": "<b>ワイルドカード</b>: <code>*</code> が任意の文字列に一致します。例 <code>https://mail.google.com/*</code>, <code>*://*.example.com/*</code>" },
+  "helpExact": { "message": "<b>完全一致</b>: URL 全体が等しいときに一致します。" },
+  "helpPrefix": { "message": "<b>前方一致</b>: URL がパターンで始まるときに一致します。" },
+  "helpContains": { "message": "<b>部分一致</b>: URL にパターンが含まれるときに一致します。" },
+  "helpRegex": { "message": "<b>正規表現</b>: JavaScript の正規表現です（大文字と小文字は区別しません）。例 <code>^https://github\\.com/[^/]+/myrepo</code>" },
+  "helpTemplate": { "message": "タブ名には <code>{title}</code>（元のタイトル）、<code>{host}</code>（ホスト名）、<code>{path}</code>（パス）を使えます。例 <code>[本番] {title}</code>" },
+  "matchWildcard": { "message": "ワイルドカード" },
+  "matchExact": { "message": "完全一致" },
+  "matchPrefix": { "message": "前方一致" },
+  "matchContains": { "message": "部分一致" },
+  "matchRegex": { "message": "正規表現" },
+  "titlePlaceholder": { "message": "表示したいタブ名" },
+  "moveUp": { "message": "上へ" },
+  "moveDown": { "message": "下へ" },
+  "deleteRule": { "message": "削除" },
+  "emptyRules": { "message": "ルールがありません。「＋ ルールを追加」か、ツールバーのアイコンから追加してください。" },
+  "invalidRegex": { "message": "正規表現が正しくありません" },
+  "confirmDelete": {
+    "message": "ルール「$NAME$」を削除しますか？",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "testNoMatch": { "message": "一致するルールはありません（タブ名は変更されません）。" },
+  "testMatch": {
+    "message": "$INDEX$ 番目のルールに一致 → タブ名: 「$TITLE$」",
+    "placeholders": { "index": { "content": "$1" }, "title": { "content": "$2" } }
+  },
+  "testOriginalTitle": { "message": "(元のタイトル)" },
+  "importConfirm": {
+    "message": "$COUNT$ 件のルールを読み込みます。\n[OK] 既存のルールを置き換える / [キャンセル] 末尾に追加する",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "importFailed": {
+    "message": "インポートに失敗しました: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "importNotArray": { "message": "ファイルにルールの一覧が含まれていません。" }
+}

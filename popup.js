@@ -30,11 +30,11 @@ async function init() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   rules = await TabRenamerRules.load();
 
-  $("curTitle").textContent = tab?.title || "(タイトルなし)";
+  $("curTitle").textContent = tab?.title || t("noTitle");
   $("curUrl").textContent = tab?.url || "";
 
   if (!tab?.url || !/^(https?|file):/.test(tab.url)) {
-    status("このページでは使用できません。");
+    status(t("unsupportedPage"));
     $("save").disabled = true;
     $("title").disabled = $("scope").disabled = $("pattern").disabled = true;
     return;
@@ -47,7 +47,7 @@ async function init() {
     $("pattern").dataset.matchType = existing.matchType;
     $("scope").disabled = true;
     $("remove").hidden = false;
-    status("既存のルールに一致しています（編集できます）。");
+    status(t("existingRule"));
   } else {
     $("scope").value = "host";
     updatePattern();
@@ -71,14 +71,14 @@ $("save").addEventListener("click", async () => {
     rules.unshift({ id: TabRenamerRules.newId(), enabled: true, matchType, pattern, title });
   }
   await TabRenamerRules.save(rules);
-  status("保存しました。");
+  status(t("saved"));
   setTimeout(() => window.close(), 400);
 });
 
 $("remove").addEventListener("click", async () => {
   rules = rules.filter((r) => r.id !== existing.id);
   await TabRenamerRules.save(rules);
-  status("削除しました。");
+  status(t("deleted"));
   setTimeout(() => window.close(), 400);
 });
 

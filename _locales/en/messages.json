@@ -1,0 +1,70 @@
+{
+  "extName": { "message": "Tab Renamer" },
+  "extDescription": { "message": "Rename tabs to predefined names based on URL rules." },
+
+  "popupNewTitle": { "message": "New tab name" },
+  "popupTitlePlaceholder": { "message": "e.g. Work Chat  ({title} is also available)" },
+  "popupScope": { "message": "Scope" },
+  "scopeExact": { "message": "This page (exact URL)" },
+  "scopePrefix": { "message": "This path and below (prefix)" },
+  "scopeHost": { "message": "Entire site (domain)" },
+  "popupPattern": { "message": "Pattern" },
+  "openOptions": { "message": "All rules…" },
+  "removeRule": { "message": "Delete this rule" },
+  "save": { "message": "Save" },
+  "noTitle": { "message": "(No title)" },
+  "unsupportedPage": { "message": "Tab Renamer can't be used on this page." },
+  "existingRule": { "message": "This page matches an existing rule (you can edit it)." },
+  "saved": { "message": "Saved." },
+  "deleted": { "message": "Deleted." },
+
+  "optionsTitle": { "message": "Tab Renamer — Rules" },
+  "optionsIntro": { "message": "Rules are checked from top to bottom, and the first match sets the tab name. Changes are saved automatically and applied to open tabs right away." },
+  "colEnabled": { "message": "On" },
+  "colMatchType": { "message": "Match type" },
+  "colPattern": { "message": "URL pattern" },
+  "colTitle": { "message": "Tab name" },
+  "addRule": { "message": "+ Add rule" },
+  "savedShort": { "message": "Saved" },
+  "exportRules": { "message": "Export" },
+  "importRules": { "message": "Import" },
+  "testHeading": { "message": "Test" },
+  "testPlaceholder": { "message": "Enter a URL such as https://example.com/page to see which rule matches" },
+  "helpHeading": { "message": "Syntax" },
+  "helpWildcard": { "message": "<b>Wildcard</b>: <code>*</code> matches any text. e.g. <code>https://mail.google.com/*</code>, <code>*://*.example.com/*</code>" },
+  "helpExact": { "message": "<b>Exact</b>: matches when the whole URL is the same." },
+  "helpPrefix": { "message": "<b>Prefix</b>: matches when the URL starts with the pattern." },
+  "helpContains": { "message": "<b>Contains</b>: matches when the URL contains the pattern." },
+  "helpRegex": { "message": "<b>Regex</b>: a JavaScript regular expression (case-insensitive). e.g. <code>^https://github\\.com/[^/]+/myrepo</code>" },
+  "helpTemplate": { "message": "Tab names can use <code>{title}</code> (original title), <code>{host}</code> (host name) and <code>{path}</code> (path). e.g. <code>[PROD] {title}</code>" },
+  "matchWildcard": { "message": "Wildcard" },
+  "matchExact": { "message": "Exact" },
+  "matchPrefix": { "message": "Prefix" },
+  "matchContains": { "message": "Contains" },
+  "matchRegex": { "message": "Regex" },
+  "titlePlaceholder": { "message": "Tab name to display" },
+  "moveUp": { "message": "Move up" },
+  "moveDown": { "message": "Move down" },
+  "deleteRule": { "message": "Delete" },
+  "emptyRules": { "message": "No rules yet. Click \"+ Add rule\" or use the toolbar icon to add one." },
+  "invalidRegex": { "message": "Invalid regular expression" },
+  "confirmDelete": {
+    "message": "Delete the rule \"$NAME$\"?",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "testNoMatch": { "message": "No rule matches (the tab name will not be changed)." },
+  "testMatch": {
+    "message": "Matches rule #$INDEX$ → tab name: \"$TITLE$\"",
+    "placeholders": { "index": { "content": "$1" }, "title": { "content": "$2" } }
+  },
+  "testOriginalTitle": { "message": "(original title)" },
+  "importConfirm": {
+    "message": "Import $COUNT$ rule(s).\n[OK] Replace existing rules / [Cancel] Append to the end",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "importFailed": {
+    "message": "Import failed: $ERROR$",
+    "placeholders": { "error": { "content": "$1" } }
+  },
+  "importNotArray": { "message": "The file does not contain a list of rules." }
+}

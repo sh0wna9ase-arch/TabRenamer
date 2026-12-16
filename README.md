@@ -2,45 +2,48 @@
 
 # Tab Renamer
 
-事前に定義したルールに従って、Chrome のタブ名を任意の名称に置き換える拡張機能です（Manifest V3）。
+English | [日本語](README.ja.md)
 
-## 機能
+A Chrome extension (Manifest V3) that renames tabs to predefined names based on URL rules.
 
-- URL パターンごとに表示するタブ名を定義
-- 照合方法: ワイルドカード（`*`）/ 完全一致 / 前方一致 / 部分一致 / 正規表現
-- タブ名に置き換え文字を使用可能: `{title}`（元のタイトル）、`{host}`、`{path}`
-  - 例: `[本番] {title}`
-- ポップアップから、今開いているタブにその場で名前を付けられる
-- 設定ページでルールの追加・編集・並べ替え・有効/無効の切り替え、URL のテスト、JSON 形式でのインポート/エクスポートができる
-- ページ側がタイトルを書き換えても名前を維持し、ページを再読み込みしない URL の変化（SPA）にも追従する
-- ルールは `chrome.storage.sync` に保存され、同じアカウントの端末間で同期される
+## Features
 
-## インストール
+- Define the tab name to show for each URL pattern
+- Match types: wildcard (`*`) / exact / prefix / contains / regex
+- Placeholders in tab names: `{title}` (original title), `{host}`, `{path}`
+  - e.g. `[PROD] {title}`
+- Name the current tab on the spot from the popup
+- Options page: add, edit, reorder, and enable/disable rules, test URLs, and import/export rules as JSON
+- Keeps the name even when the page changes its own title, and follows URL changes without a reload (SPAs)
+- Rules are stored in `chrome.storage.sync`, so they sync across devices signed in to the same account
+- UI available in English and Japanese (follows the browser language)
 
-1. このリポジトリをクローンするか、ZIP でダウンロードして展開する
-2. Chrome で `chrome://extensions` を開く
-3. 右上の「デベロッパーモード」をオンにする
-4. 「パッケージ化されていない拡張機能を読み込む」で、このフォルダを選択する
+## Installation
 
-## 使い方
+1. Clone this repository, or download it as a ZIP and extract it
+2. Open `chrome://extensions` in Chrome
+3. Turn on **Developer mode** (top right)
+4. Click **Load unpacked** and select this folder
 
-- **ツールバーのアイコン** → 新しいタブ名と適用範囲（このページ / このパス以下 / サイト全体）を選んで保存します。
-- **ポップアップの「ルール一覧…」** → 設定ページを開きます。ルールは上から順に照合され、最初に一致したものが使われます。
+## Usage
 
-### パターンの例
+- **Toolbar icon**: enter a new tab name, choose a scope (this page / this path and below / entire site), and save.
+- **"All rules…" in the popup**: opens the options page. Rules are checked from top to bottom, and the first match is used.
 
-| 照合方法 | パターン | 一致する URL |
+### Pattern examples
+
+| Match type | Pattern | Matches |
 |---|---|---|
-| ワイルドカード | `https://mail.google.com/*` | Gmail のすべてのページ |
-| ワイルドカード | `*://*.example.com/*` | example.com のすべてのサブドメイン |
-| 前方一致 | `https://github.com/owner/repo` | そのリポジトリ以下のページ |
-| 正規表現 | `^https://github\.com/[^/]+/repo` | 所有者を問わず、`repo` という名前のリポジトリ |
+| Wildcard | `https://mail.google.com/*` | All Gmail pages |
+| Wildcard | `*://*.example.com/*` | All subdomains of example.com |
+| Prefix | `https://github.com/owner/repo` | Pages under that repository |
+| Regex | `^https://github\.com/[^/]+/repo` | Any owner's repository named `repo` |
 
-## 注意
+## Notes
 
-- 拡張機能をインストールする前から開いていたタブは、一度再読み込みすると反映されます。
-- `chrome://` で始まる画面や Chrome ウェブストアのページは、Chrome の仕様で名前を変更できません。
+- Tabs that were already open before installing the extension pick up rules after one reload.
+- Pages starting with `chrome://` and the Chrome Web Store can't be renamed, due to Chrome's restrictions.
 
-## ライセンス
+## License
 
 MIT

@@ -25,7 +25,7 @@ function render() {
     const td = document.createElement("td");
     td.colSpan = 7;
     td.className = "empty muted";
-    td.textContent = "ルールがありません。「＋ ルールを追加」か、ツールバーのアイコンから追加してください。";
+    td.textContent = t("emptyRules");
     tr.appendChild(td);
     tbody.appendChild(tr);
     runTest();
@@ -49,7 +49,7 @@ function render() {
     const validate = () => {
       const bad = rule.matchType === "regex" && !isValidRegex(rule.pattern);
       q("input.pattern").classList.toggle("invalid", bad);
-      q("input.pattern").title = bad ? "正規表現が正しくありません" : "";
+      q("input.pattern").title = bad ? t("invalidRegex") : "";
     };
     validate();
 
@@ -73,7 +73,7 @@ function render() {
     q(".up").addEventListener("click", () => move(i, -1));
     q(".down").addEventListener("click", () => move(i, 1));
     q(".del").addEventListener("click", () => {
-      if (!confirm(`ルール「${rule.title || rule.pattern}」を削除しますか？`)) return;
+      if (!confirm(t("confirmDelete", [rule.title || rule.pattern]))) return;
       rules.splice(i, 1);
       scheduleSave(); render();
     });
@@ -96,12 +96,12 @@ function runTest() {
   if (!url) { $("testResult").textContent = ""; return; }
   const rule = TabRenamerRules.findRule(rules, url);
   if (!rule) {
-    $("testResult").textContent = "一致するルールはありません（タブ名は変更されません）。";
+    $("testResult").textContent = t("testNoMatch");
     return;
   }
   const idx = rules.indexOf(rule) + 1;
   $("testResult").textContent =
-    `${idx} 番目のルールに一致 → タブ名: 「${TabRenamerRules.render(rule.title, "(元のタイトル)", url)}」`;
+    t("testMatch", [String(idx), TabRenamerRules.render(rule.title, t("testOriginalTitle"), url)]);
   document.querySelector(`#rules tr[data-id="${CSS.escape(rule.id)}"]`)?.classList.add("hit");
 }
 
@@ -130,7 +130,7 @@ $("importFile").addEventListener("change", async (e) => {
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
-    if (!Array.isArray(data)) throw new Error("配列ではありません");
+    if (!Array.isArray(data)) throw new Error(t("importNotArray"));
     const imported = data
       .filter((r) => r && typeof r.pattern === "string" && typeof r.title === "string")
       .map((r) => ({
@@ -140,12 +140,12 @@ $("importFile").addEventListener("change", async (e) => {
         pattern: r.pattern,
         title: r.title,
       }));
-    const replace = confirm(`${imported.length} 件のルールを読み込みます。\n[OK] 既存のルールを置き換える / [キャンセル] 末尾に追加する`);
+    const replace = confirm(t("importConfirm", [String(imported.length)]));
     rules = replace ? imported : rules.concat(imported);
     await TabRenamerRules.save(rules);
     render();
   } catch (err) {
-    alert("インポートに失敗しました: " + err.message);
+    alert(t("importFailed", [err.message]));
   }
 });
 

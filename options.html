@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
   <meta charset="utf-8">
-  <title>Tab Renamer - ルール設定</title>
+  <title data-i18n="optionsTitle">Tab Renamer</title>
   <link rel="stylesheet" href="style.css">
   <style>
     body { max-width: 1000px; margin: 0 auto; padding: 24px; }
@@ -11,7 +11,7 @@
     th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 4px; border-bottom: 1px solid var(--border); }
     td { padding: 4px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     td.c { text-align: center; width: 1%; white-space: nowrap; }
-    td.type { width: 130px; }
+    td.type { width: 140px; }
     td.title { width: 28%; }
     tr.disabled input[type="text"], tr.disabled select { opacity: .5; }
     tr.hit td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -24,50 +24,50 @@
   </style>
 </head>
 <body>
-  <h1>Tab Renamer — ルール設定</h1>
+  <h1 data-i18n="optionsTitle"></h1>
 
   <section>
-    <p class="muted">上から順に照合し、最初に一致したルールのタブ名を使います。変更は自動で保存され、開いているタブにもすぐ反映されます。</p>
+    <p class="muted" data-i18n="optionsIntro"></p>
     <table>
       <thead>
         <tr>
-          <th>有効</th>
-          <th>照合方法</th>
-          <th>URL パターン</th>
-          <th>タブ名</th>
+          <th data-i18n="colEnabled"></th>
+          <th data-i18n="colMatchType"></th>
+          <th data-i18n="colPattern"></th>
+          <th data-i18n="colTitle"></th>
           <th colspan="3"></th>
         </tr>
       </thead>
       <tbody id="rules"></tbody>
     </table>
     <div class="row toolbar">
-      <button id="add" class="primary">＋ ルールを追加</button>
+      <button id="add" class="primary" data-i18n="addRule"></button>
       <div class="row">
-        <span id="saved" class="muted">保存しました</span>
-        <button id="export">エクスポート</button>
-        <button id="import">インポート</button>
+        <span id="saved" class="muted" data-i18n="savedShort"></span>
+        <button id="export" data-i18n="exportRules"></button>
+        <button id="import" data-i18n="importRules"></button>
         <input type="file" id="importFile" accept="application/json" hidden>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>テスト</h2>
+    <h2 data-i18n="testHeading"></h2>
     <div class="row">
-      <input type="text" id="testUrl" placeholder="https://example.com/page を入力すると、一致するルールを表示します">
+      <input type="text" id="testUrl" data-i18n-placeholder="testPlaceholder">
     </div>
     <p id="testResult" class="muted"></p>
   </section>
 
   <section class="help">
-    <h2>書き方</h2>
+    <h2 data-i18n="helpHeading"></h2>
     <ul class="muted">
-      <li><b>ワイルドカード</b>: <code>*</code> が任意の文字列に一致します。例 <code>https://mail.google.com/*</code>, <code>*://*.example.com/*</code></li>
-      <li><b>完全一致</b>: URL 全体が等しいときに一致します。</li>
-      <li><b>前方一致</b>: URL がパターンで始まるときに一致します。</li>
-      <li><b>部分一致</b>: URL にパターンが含まれるときに一致します。</li>
-      <li><b>正規表現</b>: JavaScript の正規表現です（大文字と小文字は区別しません）。例 <code>^https://github\.com/[^/]+/myrepo</code></li>
-      <li>タブ名には <code>{title}</code>（元のタイトル）、<code>{host}</code>（ホスト名）、<code>{path}</code>（パス）を使えます。例 <code>[本番] {title}</code></li>
+      <li data-i18n-html="helpWildcard"></li>
+      <li data-i18n-html="helpExact"></li>
+      <li data-i18n-html="helpPrefix"></li>
+      <li data-i18n-html="helpContains"></li>
+      <li data-i18n-html="helpRegex"></li>
+      <li data-i18n-html="helpTemplate"></li>
     </ul>
   </section>
 
@@ -76,21 +76,22 @@
       <td class="c"><input type="checkbox" class="enabled"></td>
       <td class="type">
         <select class="matchType">
-          <option value="wildcard">ワイルドカード</option>
-          <option value="exact">完全一致</option>
-          <option value="prefix">前方一致</option>
-          <option value="contains">部分一致</option>
-          <option value="regex">正規表現</option>
+          <option value="wildcard" data-i18n="matchWildcard"></option>
+          <option value="exact" data-i18n="matchExact"></option>
+          <option value="prefix" data-i18n="matchPrefix"></option>
+          <option value="contains" data-i18n="matchContains"></option>
+          <option value="regex" data-i18n="matchRegex"></option>
         </select>
       </td>
       <td><input type="text" class="pattern" placeholder="https://example.com/*"></td>
-      <td class="title"><input type="text" class="title" placeholder="表示したいタブ名"></td>
-      <td class="c"><button class="icon up" title="上へ">↑</button></td>
-      <td class="c"><button class="icon down" title="下へ">↓</button></td>
-      <td class="c"><button class="icon danger del" title="削除">✕</button></td>
+      <td class="title"><input type="text" class="title" data-i18n-placeholder="titlePlaceholder"></td>
+      <td class="c"><button class="icon up" data-i18n-title="moveUp">↑</button></td>
+      <td class="c"><button class="icon down" data-i18n-title="moveDown">↓</button></td>
+      <td class="c"><button class="icon danger del" data-i18n-title="deleteRule">✕</button></td>
     </tr>
   </template>
 
+  <script src="i18n.js"></script>
   <script src="rules.js"></script>
   <script src="options.js"></script>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="style.css">
@@ -11,36 +11,37 @@
   </style>
 </head>
 <body>
-  <h1>Tab Renamer</h1>
+  <h1 data-i18n="extName"></h1>
 
   <div class="current">
     <div id="curTitle"></div>
     <div id="curUrl" class="muted"></div>
   </div>
 
-  <label for="title">新しいタブ名</label>
-  <input type="text" id="title" placeholder="例: 業務チャット / {title} も使用可">
+  <label for="title" data-i18n="popupNewTitle"></label>
+  <input type="text" id="title" data-i18n-placeholder="popupTitlePlaceholder">
 
-  <label for="scope">適用範囲</label>
+  <label for="scope" data-i18n="popupScope"></label>
   <select id="scope">
-    <option value="exact">このページ（URL 完全一致）</option>
-    <option value="prefix">このパス以下（前方一致）</option>
-    <option value="host">このサイト全体（ドメイン）</option>
+    <option value="exact" data-i18n="scopeExact"></option>
+    <option value="prefix" data-i18n="scopePrefix"></option>
+    <option value="host" data-i18n="scopeHost"></option>
   </select>
 
-  <label for="pattern">パターン</label>
+  <label for="pattern" data-i18n="popupPattern"></label>
   <input type="text" id="pattern">
 
   <div id="status" class="muted"></div>
 
   <div class="row actions">
-    <button id="openOptions">ルール一覧…</button>
+    <button id="openOptions" data-i18n="openOptions"></button>
     <div class="row">
-      <button id="remove" class="danger" hidden>このルールを削除</button>
-      <button id="save" class="primary">保存</button>
+      <button id="remove" class="danger" hidden data-i18n="removeRule"></button>
+      <button id="save" class="primary" data-i18n="save"></button>
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="rules.js"></script>
   <script src="popup.js"></script>
 </body>
